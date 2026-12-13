@@ -1,6 +1,3 @@
-cd /workspaces/linux-toolkit
-
-cat > README.md <<'EOF'
 # Future Makers Hub - 15-Day Tech Streak
 
 This repository contains my work and projects completed as part of the Future Makers Hub 15-Day Tech Streak.
@@ -83,5 +80,3 @@ Each day's work is organized in its own folder. Project-specific instructions an
 ## Progress
 
 Completed and documented work: Days 1-13.
-EOF
-
