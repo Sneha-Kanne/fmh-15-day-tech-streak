@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neighbrly | Better neighbourhoods</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#192d4b;font-family:'DM Sans',sans-serif}
+header{background:white;border-bottom:1px solid #e7edf5;padding:20px max(calc((100% - 1160px)/2),6%);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:2}
+.logo{font:800 25px Manrope;letter-spacing:-1px}.logo span{color:#4775df}
+nav{display:flex;gap:25px}nav a{color:#65758d;text-decoration:none;font-size:14px}
+main{max-width:1160px;margin:auto;padding:38px 22px}
+.hero{background:linear-gradient(115deg,#172c4d,#31578e);padding:48px;border-radius:22px;color:white;display:flex;justify-content:space-between;align-items:center}
+.eyebrow{font-size:12px;letter-spacing:2px;color:#bcd0f5;font-weight:700;text-transform:uppercase}
+h1{font:800 clamp(32px,4vw,47px)/1.15 Manrope;letter-spacing:-1.5px;margin:15px 0}
+.hero p{color:#d5e1f4;line-height:1.7;max-width:530px}.symbol{font-size:90px;opacity:.8}
+.intro{margin:36px 0 20px}.intro h2{font:800 23px Manrope;margin:0 0 6px}.muted{color:#78879c;font-size:14px}
+.layout{display:grid;grid-template-columns:370px 1fr;gap:23px;align-items:start}
+.panel{background:white;border:1px solid #e6ecf4;border-radius:17px;padding:24px;box-shadow:0 5px 25px #19305208}
+h3{font:700 18px Manrope;margin:0 0 6px}
+label{display:block;font-size:13px;font-weight:700;margin:16px 0 7px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #dce4ef;border-radius:9px;font:14px 'DM Sans';outline:none;background:white;color:#192d4b}
+input:focus,textarea:focus,select:focus{border-color:#4775df;box-shadow:0 0 0 3px #4775df18}
+textarea{min-height:90px;resize:vertical}
+.upload{padding:19px;text-align:center;border:1.5px dashed #b9c9e1;background:#f8faff;border-radius:12px;color:#78879c;cursor:pointer;font-weight:400}
+.upload strong{display:block;color:#4775df;margin-bottom:5px}
+#preview{display:none;width:100%;max-height:170px;object-fit:cover;border-radius:9px;margin-top:12px}
+button{width:100%;padding:14px;background:#4775df;color:white;border:0;border-radius:10px;font-weight:700;font-size:14px;margin-top:19px;cursor:pointer}
+button:hover{background:#315cc2}button:disabled{opacity:.6}
+.reports-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.count{background:#edf2ff;color:#416bd0;padding:7px 11px;border-radius:20px;font-size:12px;font-weight:700}
+#reports{display:grid;gap:13px}
+.issue{display:flex;gap:15px;background:white;padding:17px;border:1px solid #e6ecf4;border-radius:14px;box-shadow:0 4px 18px #19305208}
+.issue img{width:112px;height:112px;object-fit:cover;border-radius:10px}
+.issue h4{font:700 16px Manrope;margin:2px 0 7px}.issue p{font-size:13px;color:#65758d;line-height:1.5;margin:0 0 10px;overflow-wrap:anywhere}
+.meta{font-size:12px;color:#8491a4}.status{display:inline-block;margin-top:10px;background:#fff4d9;color:#946b17;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.empty{background:white;border:1px dashed #d5deea;border-radius:14px;padding:35px;text-align:center;color:#78879c;font-size:14px}
+footer{text-align:center;padding:35px;color:#94a0b1;font-size:12px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.symbol{display:none}}
+@media(max-width:500px){main{padding:22px 14px}.hero{padding:30px 23px}header{padding:18px}.issue img{width:82px;height:82px}}
+
+/* Separate navigation views */
+.layout.view-report,
+.layout.view-community {
+    display: block;
+    max-width: 850px;
+    margin: 0 auto;
+}
+.layout.view-report #community,
+.layout.view-community #report {
+    display: none !important;
+}
+.layout.view-report #report,
+.layout.view-community #community {
+    display: block;
+}
+nav a.active {
+    color: #315cc2;
+    font-weight: 800;
+}
+
+
+/* Premium Neighbrly visual system */
+:root {
+    color-scheme: light;
+    --page: #f3f6fb;
+    --surface: #ffffff;
+    --surface-soft: #f7f9fd;
+    --ink: #172b49;
+    --muted: #718096;
+    --line: #e3eaf3;
+    --accent: #315fc4;
+    --accent-hover: #244da8;
+    --shadow: 0 12px 35px rgba(22, 43, 73, .07);
+}
+body {
+    background: var(--page);
+    color: var(--ink);
+    transition: background .25s ease, color .25s ease;
+}
+header {
+    background: var(--surface);
+    border-color: var(--line);
+    box-shadow: 0 3px 18px rgba(22,43,73,.035);
+}
+.header-actions { display:flex; align-items:center; gap:24px; }
+nav a { padding:9px 2px; transition:color .2s ease; }
+nav a:hover, nav a.active { color:var(--accent); }
+#themeToggle {
+    width:auto;
+    margin:0;
+    padding:10px 14px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:var(--surface-soft);
+    color:var(--ink);
+    font-size:12px;
+    font-weight:700;
+}
+#themeToggle:hover { background:var(--line); }
+main { padding-top:34px; }
+.hero {
+    background:linear-gradient(120deg,#142b4d 0%,#244c80 58%,#3568a8 100%);
+    border:1px solid rgba(255,255,255,.12);
+    box-shadow:0 18px 45px rgba(22,43,73,.16);
+}
+.hero h1 { letter-spacing:-1.8px; }
+.intro { margin-top:32px; }
+.panel, .issue {
+    background:var(--surface);
+    border-color:var(--line);
+    box-shadow:var(--shadow);
+    transition:background .25s ease, border-color .25s ease, transform .2s ease;
+}
+.issue { padding:19px; border-radius:16px; }
+.issue:hover { transform:translateY(-2px); }
+.issue img { flex:0 0 112px; background:var(--surface-soft); }
+.issue h4 { color:var(--ink); font-size:16px; }
+.issue p { color:var(--muted); }
+.meta, .muted { color:var(--muted); }
+input, textarea, select {
+    background:var(--surface);
+    color:var(--ink);
+    border-color:var(--line);
+}
+input::placeholder, textarea::placeholder { color:#9aa7b8; }
+.upload { background:var(--surface-soft); border-color:#b8c9e2; }
+.count { background:#eaf0ff; color:#315fc4; }
+.empty { background:var(--surface); border-color:var(--line); color:var(--muted); }
+footer { color:var(--muted); }
+.status { letter-spacing:.15px; }
+
+/* Dark theme */
+body.dark {
+    color-scheme:dark;
+    --page:#101827;
+    --surface:#182437;
+    --surface-soft:#202f45;
+    --ink:#edf3fc;
+    --muted:#a6b4c8;
+    --line:#2c3b52;
+    --accent:#8eafff;
+    --accent-hover:#a8c0ff;
+    --shadow:0 12px 35px rgba(0,0,0,.2);
+}
+body.dark header { background:#141f30; }
+body.dark .hero {
+    background:linear-gradient(120deg,#101d31,#1b3558 60%,#244a76);
+    box-shadow:0 18px 45px rgba(0,0,0,.24);
+}
+body.dark #themeToggle {
+    background:#26364d;
+    color:#f1f5fb;
+    border-color:#3a4c66;
+}
+body.dark #themeToggle:hover { background:#30435e; }
+body.dark .count { background:#263b60; color:#b8ccff; }
+body.dark .status { background:#453a25; color:#f3d28b; }
+body.dark .issue:has(.status[style*="228"]) .status { background:#203d32; color:#a5e2bd; }
+body.dark .upload { background:#202f45; border-color:#465d7d; color:#b5c3d6; }
+body.dark .upload strong { color:#a8c0ff; }
+body.dark input:focus, body.dark textarea:focus, body.dark select:focus {
+    border-color:#8eafff;
+    box-shadow:0 0 0 3px rgba(142,175,255,.15);
+}
+body.dark .empty { background:var(--surface); }
+body.dark footer { color:#8293aa; }
+
+@media(max-width:650px) {
+    header { gap:12px; flex-wrap:wrap; }
+    .header-actions { gap:12px; flex-wrap:wrap; }
+    nav { gap:16px; }
+    #themeToggle { padding:8px 10px; }
+    .issue { align-items:flex-start; }
+}
+\n
+/* Functional theme surfaces */
+body, header, .panel, .issue, .empty, input, textarea, select {
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+body.dark {
+    background: #101827 !important;
+    color: #edf3fc !important;
+}
+body.dark header {
+    background: #141f30 !important;
+    border-color: #2c3b52 !important;
+}
+body.dark .panel,
+body.dark .issue,
+body.dark .empty {
+    background: #182437 !important;
+    color: #edf3fc !important;
+    border-color: #2c3b52 !important;
+}
+body.dark h2, body.dark h3, body.dark h4, body.dark label {
+    color: #edf3fc;
+}
+body.dark input,
+body.dark textarea,
+body.dark select {
+    background: #202f45 !important;
+    color: #edf3fc !important;
+    border-color: #3a4c66 !important;
+}
+body.dark input::placeholder,
+body.dark textarea::placeholder {
+    color: #94a5bc;
+}
+body.dark .muted,
+body.dark .meta,
+body.dark .issue p {
+    color: #a6b4c8 !important;
+}
+body.dark .upload {
+    background: #202f45 !important;
+    color: #b8c7da !important;
+    border-color: #465d7d !important;
+}
+body.dark .upload strong { color: #a8c0ff !important; }
+body.dark .count {
+    background: #263b60 !important;
+    color: #c4d4ff !important;
+}
+body.dark nav a { color: #b2bfd1; }
+body.dark nav a.active { color: #a8c0ff; }
+body.dark #themeToggle {
+    background: #26364d !important;
+    color: #f1f5fb !important;
+    border: 1px solid #3a4c66 !important;
+}
+.photo-source {
+    display: inline-block;
+    margin-top: 9px;
+    color: #315fc4;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.photo-source:hover { text-decoration: underline; }
+body.dark .photo-source { color: #a8c0ff; }
+
+.required-star{color:#d34b4b;font-weight:800;}
+</style>
+</head>
+<body>
+<header><div class="logo">neighbr<span>ly.</span></div><div class="header-actions"><button type="button" id="themeToggle" aria-label="Switch colour theme">☾ Dark mode</button><nav><a href="#report">Report an issue</a><a href="#community">Community</a></nav></div></header>
+<main>
+<section class="hero"><div><div class="eyebrow">Your community. Your voice.</div><h1>Small actions.<br>Better neighbourhoods.</h1><p>Spot a problem? Report it, share a photo and help make your neighbourhood a better place for everyone.</p></div><div class="symbol">⌂</div></section>
+<div class="intro"><h2>Make a difference</h2><div class="muted">Report local problems and follow community progress.</div></div>
+<div class="layout">
+<section class="panel" id="report">
+<h3>Report an issue</h3><div class="muted">Tell us what's happening in your area.</div>
+<form id="form">
+<label>Issue title <span class="required-star">*</span></label><input id="title" required maxlength="100" placeholder="e.g. Broken streetlight">
+<label>Description <span class="required-star">*</span></label><textarea id="description" required maxlength="1000" placeholder="Describe the problem..."></textarea>
+<label>Category <span class="required-star">*</span></label><select id="category" required><option value="">Choose a category</option><option>Roads & Infrastructure</option><option>Electricity</option><option>Water & Sanitation</option><option>Waste Management</option><option>Public Safety</option><option>Other</option></select>
+<label>Location <span class="required-star">*</span></label><input id="location" required maxlength="150" placeholder="Area, street or landmark">
+<label>Problem photo <span class="required-star">*</span></label>
+<label class="upload" for="photo"><strong>＋ Add a photo</strong>JPG, PNG or WEBP · Maximum 3 MB<input id="photo" type="file" accept="image/png,image/jpeg,image/webp" hidden><img id="preview" alt="Photo preview"><button type="button" id="removePhoto" style="display:none;background:#fff0f0;color:#bd4141;margin-top:10px;padding:9px">Remove photo ×</button></label>
+<button id="submit" type="submit">Submit report →</button><p id="message" class="muted" role="status"></p>
+</form></section>
+<section id="community"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px">
+<div class="panel" style="padding:16px"><div class="muted">Total reports</div><h2 id="totalCount">0</h2></div>
+<div class="panel" style="padding:16px"><div class="muted">In progress</div><h2 id="progressCount">0</h2></div>
+<div class="panel" style="padding:16px"><div class="muted">Resolved</div><h2 id="resolvedCount">0</h2></div>
+</div>
+<div style="display:flex;gap:9px;margin-bottom:15px;flex-wrap:wrap">
+<input id="searchIssues" placeholder="Search issues or locations..." style="flex:1;min-width:150px">
+<select id="statusFilter" style="width:auto;min-width:135px">
+<option value="All">All statuses</option><option>Reported</option><option>In Progress</option><option>Resolved</option>
+</select>
+</div>
+<div class="reports-head"><div><h3>Community reports</h3><div class="muted">Issues shared by your community.</div></div><span class="count" id="count">0 reports</span></div><div id="reports"><div class="empty">Loading reports...</div></div></section>
+</div></main>
+<footer>Neighbrly · Building better communities, together.</footer>
+<script>
+const form = document.getElementById('form');
+const photo = document.getElementById('photo');
+const preview = document.getElementById('preview');
+const message = document.getElementById('message');
+const reportsArea = document.getElementById('reports');
+
+let allIssues = [];
+let imageData = '';
+
+const sampleDetails = [
+    ["broken streetlight near park", "Reported",
+     "https://hyderabadmail.com/wp-content/uploads/2024/12/Untitled-design-10-1.jpg",
+     "https://hyderabadmail.com/satavahana-nagar-kukatpally-streetlights-concern/"],
+    ["broken streetlight", "Reported",
+     "https://static.toiimg.com/thumb/msid-84398059%2Cimgsize-687525%2Cwidth-400%2Cheight-225%2Cresizemode-72/2.jpg",
+     "https://timesofindia.indiatimes.com/city/hyderabad/ghmc-fixes-dysfunctional-streetlight-at-necklace-road/articleshow/84391844.cms"],
+    ["garbage", "In Progress",
+     "https://static.toiimg.com/thumb/msid-132057900%2Cimgsize-3229237%2Cwidth-400%2Cheight-225%2Cresizemode-75/vocal-for-local-4jpg.jpg",
+     "https://timesofindia.indiatimes.com/city/hyderabad/foul-smell-garbage-waste-trouble-commuters-on-miyapurbachupally-road/articleshow/132057902.cms"],
+    ["water leakage", "Resolved",
+     "https://hyderabadmail.com/wp-content/uploads/2025/09/KPHB%E2%80%93Hitec-City-underpass-in-Hyderabad-showing-road-damage-and-water-leakage.jpg",
+     "https://hyderabadmail.com/kphb-hitec-city-rub-leaks-road-damage/"],
+    ["pothole", "In Progress",
+     "https://hyderabadmail.com/wp-content/uploads/2025/04/Pothole-related-accidents-raise-concerns-among-Pragathi-Nagar-residents.jpeg",
+     "https://hyderabadmail.com/pragathi-nagar-pothole-accidents/"],
+    ["stormwater", "Reported",
+     "https://hyderabadmail.com/wp-content/uploads/2024/06/KRCR-Colony-residents-demand-drainage-issues.jpg",
+     "https://hyderabadmail.com/krcr-colony-drainage-issues/"],
+    ["park bench", "Reported",
+     "https://newsmeter.in/h-upload/2026/04/04/427561-img-20260404-wa0039.jpg",
+     "https://newsmeter.in/hydraa/hydraa-sets-2-month-deadline-to-revamp-tammidikunta-sunnam-cheruvu-lakes-in-hyderabads-madhapur-765752"]
+];
+
+function renderIssues() {
+    const query = document.getElementById('searchIssues').value.toLowerCase();
+    const selectedStatus = document.getElementById('statusFilter').value;
+
+    const filtered = allIssues.filter(issue => {
+        const matchesStatus = selectedStatus === 'All' || (issue.status || 'Reported') === selectedStatus;
+        const searchable = [issue.title, issue.location, issue.category].join(' ').toLowerCase();
+        return matchesStatus && searchable.includes(query);
+    });
+
+    document.getElementById('count').textContent = filtered.length + ' reports';
+    document.getElementById('totalCount').textContent = allIssues.length;
+    document.getElementById('progressCount').textContent = allIssues.filter(i => i.status === 'In Progress').length;
+    document.getElementById('resolvedCount').textContent = allIssues.filter(i => i.status === 'Resolved').length;
+
+    reportsArea.innerHTML = '';
+
+    if (filtered.length === 0) {
+        reportsArea.innerHTML = '<div class="empty">No matching reports found.</div>';
+        return;
+    }
+
+    filtered.slice().reverse().forEach(issue => {
+        const card = document.createElement('article');
+        card.className = 'issue';
+
+        if (issue.imageData) {
+            const img = document.createElement('img');
+            img.src = issue.imageData;
+            img.alt = 'Problem photo';
+            img.onerror = () => img.remove();
+            card.appendChild(img);
+        }
+
+        const body = document.createElement('div');
+        body.style.flex = '1';
+
+        const heading = document.createElement('h4');
+        heading.textContent = issue.title || 'Untitled report';
+
+        const description = document.createElement('p');
+        description.textContent = issue.description || '';
+
+        const meta = document.createElement('div');
+        meta.className = 'meta';
+        meta.textContent = (issue.category || 'General') + ' · ' + (issue.location || 'Location unavailable');
+
+        const status = document.createElement('span');
+        status.className = 'status';
+        status.textContent = issue.status || 'Reported';
+
+        if (issue.status === 'Resolved') {
+            status.style.background = '#e4f7eb';
+            status.style.color = '#267346';
+        } else if (issue.status === 'In Progress') {
+            status.style.background = '#eaf1ff';
+            status.style.color = '#315cc2';
+        }
+
+        body.append(heading, description, meta, status);
+
+        if (issue.imageSource) {
+            const source = document.createElement('a');
+            source.href = issue.imageSource;
+            source.target = '_blank';
+            source.rel = 'noopener noreferrer';
+            source.className = 'photo-source';
+            source.textContent = 'Original photo source ↗';
+            body.appendChild(source);
+        }
+        card.appendChild(body);
+        reportsArea.appendChild(card);
+    });
+}
+
+async function loadIssues() {
+    reportsArea.innerHTML = '<div class="empty">Loading reports...</div>';
+
+    try {
+        const response = await fetch('/api/issues');
+        if (!response.ok) throw new Error('Could not fetch reports');
+
+        const issues = await response.json();
+
+        allIssues = issues.map(issue => {
+            const title = (issue.title || '').toLowerCase();
+            const sample = sampleDetails.find(item => title.includes(item[0]));
+
+            if (!sample) return issue;
+
+            return {
+                ...issue,
+                status: sample[1],
+                imageData: issue.imageData || sample[2],
+                imageSource: sample[3]
+            };
+        });
+
+        renderIssues();
+    } catch (error) {
+        console.error(error);
+        reportsArea.innerHTML = '<div class="empty">Unable to load reports. Please refresh.</div>';
+    }
+}
+
+photo.addEventListener('change', () => {
+    const file = photo.files[0];
+    imageData = '';
+    preview.style.display = 'none';
+
+    if (!file) return;
+
+    if (file.size > 3 * 1024 * 1024) {
+        message.textContent = 'Choose an image smaller than 3 MB.';
+        photo.value = '';
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+        imageData = reader.result;
+        preview.src = imageData;
+        preview.style.display = 'block';
+        document.getElementById('removePhoto').style.display = 'block';
+        message.textContent = 'Photo ready.';
+    };
+    reader.readAsDataURL(file);
+});
+
+document.getElementById('removePhoto').addEventListener('click', () => {
+    photo.value = '';
+    imageData = '';
+    preview.src = '';
+    preview.style.display = 'none';
+    document.getElementById('removePhoto').style.display = 'none';
+    message.textContent = 'Photo removed.';
+});
+
+document.getElementById('searchIssues').addEventListener('input', renderIssues);
+document.getElementById('statusFilter').addEventListener('change', renderIssues);
+
+form.addEventListener('submit', async event => {
+    event.preventDefault();
+
+    if (!imageData) {
+        message.textContent = 'Please upload a problem photo before submitting.';
+        return;
+    }
+
+    const button = document.getElementById('submit');
+    button.disabled = true;
+    button.textContent = 'Submitting...';
+
+    try {
+        const data = {
+            title: document.getElementById('title').value.trim(),
+            description: document.getElementById('description').value.trim(),
+            category: document.getElementById('category').value,
+            location: document.getElementById('location').value.trim(),
+            imageData
+        };
+
+        const response = await fetch('/api/issues', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(data)
+        });
+
+        if (!response.ok) throw new Error('Submission failed');
+
+        form.reset();
+        imageData = '';
+        preview.style.display = 'none';
+        document.getElementById('removePhoto').style.display = 'none';
+        message.textContent = 'Your report was submitted successfully.';
+        await loadIssues();
+    } catch (error) {
+        console.error(error);
+        message.textContent = 'Could not submit. Please try again.';
+    } finally {
+        button.disabled = false;
+        button.textContent = 'Submit report →';
+    }
+});
+
+const pageLayout = document.querySelector('.layout');
+const reportLink = document.querySelector('nav a[href="#report"]');
+const communityLink = document.querySelector('nav a[href="#community"]');
+
+function showSection(section) {
+    pageLayout.classList.remove('view-report', 'view-community');
+    pageLayout.classList.add('view-' + section);
+    reportLink.classList.toggle('active', section === 'report');
+    communityLink.classList.toggle('active', section === 'community');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+reportLink.addEventListener('click', event => {
+    event.preventDefault();
+    showSection('report');
+});
+
+communityLink.addEventListener('click', event => {
+    event.preventDefault();
+    showSection('community');
+});
+
+// Initialize theme independently of navigation.
+const themeToggle = document.getElementById('themeToggle');
+
+function applyTheme(theme) {
+    document.body.classList.toggle('dark', theme === 'dark');
+    themeToggle.textContent = theme === 'dark' ? '☀ Light mode' : '☾ Dark mode';
+    themeToggle.setAttribute(
+        'aria-label',
+        theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+    );
+}
+
+let savedTheme = 'light';
+try {
+    savedTheme = localStorage.getItem('neighbrly-theme') || 'light';
+} catch (error) {
+    console.warn('Theme preference storage unavailable.');
+}
+
+applyTheme(savedTheme);
+
+themeToggle.addEventListener('click', () => {
+    const nextTheme = document.body.classList.contains('dark') ? 'light' : 'dark';
+    try {
+        localStorage.setItem('neighbrly-theme', nextTheme);
+    } catch (error) {
+        console.warn('Could not save theme preference.');
+    }
+    applyTheme(nextTheme);
+});
+
+showSection('report');
+loadIssues();
+</script>
+
+
+
+</body>
+</html>
