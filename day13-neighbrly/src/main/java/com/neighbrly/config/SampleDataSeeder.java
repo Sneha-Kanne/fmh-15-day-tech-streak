@@ -1,3 +1,4 @@
+
 package com.neighbrly.config;
 
 import com.neighbrly.model.Issue;
@@ -13,12 +14,43 @@ import java.util.stream.Collectors;
 @Configuration
 public class SampleDataSeeder {
 
+    private static final String WATER_IMAGE =
+        "https://static.toiimg.com/thumb/msid-57338848%2Cwidth-1280%2Cheight-720%2Cresizemode-72/57338848.jpg";
+
+    private static final String PARK_IMAGE =
+        "https://hyderabadmail.com/wp-content/uploads/2026/06/Indira-Park-damaged-playground-equipment2.jpg";
+
     @Bean
     ApplicationRunner seedSampleReports(IssueRepository repository) {
         return args -> {
+
+            for (Issue issue : repository.findAll()) {
+                if ("Water pipe leakage".equalsIgnoreCase(issue.getTitle())) {
+                    issue.setDescription(
+                        "A damaged drinking-water pipeline is wasting water and flooding the road."
+                    );
+                    issue.setImageData(WATER_IMAGE);
+                    repository.save(issue);
+                }
+
+                if ("Damaged park bench".equalsIgnoreCase(issue.getTitle())
+                    || "Damaged playground equipment at Indira Park"
+                    .equalsIgnoreCase(issue.getTitle())) {
+
+                    issue.setTitle("Damaged playground equipment at Indira Park");
+                    issue.setDescription(
+                        "Broken slides and playground equipment at Indira Park need repair."
+                    );
+                    issue.setCategory("Public Spaces");
+                    issue.setLocation("Indira Park, Hyderabad");
+                    issue.setImageData(PARK_IMAGE);
+                    repository.save(issue);
+                }
+            }
+
             Set<String> existing = repository.findAll().stream()
-                    .map(issue -> issue.getTitle().toLowerCase())
-                    .collect(Collectors.toSet());
+                .map(issue -> issue.getTitle().toLowerCase())
+                .collect(Collectors.toSet());
 
             List<Issue> samples = List.of(
                 create("Broken streetlight near park",
@@ -46,20 +78,22 @@ public class SampleDataSeeder {
                     "Water & Sanitation", "KRCR Colony",
                     "https://hyderabadmail.com/wp-content/uploads/2024/06/KRCR-Colony-residents-demand-drainage-issues.jpg"),
 
-                create("Damaged park bench",
-                    "A damaged public park bench needs repair.",
-                    "Other", "Madhapur",
-                    "https://newsmeter.in/h-upload/2026/04/04/427561-img-20260404-wa0039.jpg")
+                create("Damaged playground equipment at Indira Park",
+                    "Broken slides and playground equipment at Indira Park need repair.",
+                    "Public Spaces", "Indira Park, Hyderabad",
+                    PARK_IMAGE)
             );
 
             List<Issue> missing = samples.stream()
-                    .filter(issue -> !existing.contains(issue.getTitle().toLowerCase()))
-                    .toList();
+                .filter(issue -> !existing.contains(issue.getTitle().toLowerCase()))
+                .toList();
 
             if (!missing.isEmpty()) {
                 repository.saveAll(missing);
                 System.out.println("Added " + missing.size() + " sample reports.");
             }
+
+            System.out.println("Updated Hyderabad water and Indira Park photos.");
         };
     }
 
