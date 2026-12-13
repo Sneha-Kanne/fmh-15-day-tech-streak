@@ -39,39 +39,38 @@ Folder: `day12-neighbrly-project-plan`
 
 **Live Application:** https://neighbrly.onrender.com/
 
-Neighbrly is a web application for submitting and viewing neighbourhood issue reports.
+Neighbrly is a neighbourhood issue reporting web application. Residents can submit local issues with photos and browse reports from the community.
 
 ### Features
 
-- Submit issues with a title, description, category, location, and photo.
-- View submitted community reports.
-- Search reports by title, location, or category.
-- Filter reports by status.
-- View report counts.
-- Switch between light and dark themes.
+- Submit reports with a title, description, category, location, and required photo.
+- Accept JPG, PNG, and WEBP images up to 3 MB.
+- Browse and search community reports.
+- Filter reports by Reported, In Progress, and Resolved status.
+- View total, in-progress, and resolved report counts.
+- Switch between light and dark themes, with the preference saved in the browser.
 
 New reports are saved with the status **Reported**.
 
 ### Tech Stack
 
-- Java 17
-- Spring Boot
-- Spring Data JPA
-- PostgreSQL
-- HTML, CSS, JavaScript
-- Maven
-- Docker
-- Render
+- Java 17 and Spring Boot
+- Spring Data JPA and PostgreSQL
+- HTML, CSS, and JavaScript
+- Maven and Docker
+- Render deployment
 
 ### API Endpoints
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| GET | `/api/issues` | Retrieve all issues |
-| POST | `/api/issues` | Create an issue |
-| DELETE | `/api/issues/{id}` | Delete an issue by ID |
+| GET | `/api/issues` | Retrieve all issue reports |
+| POST | `/api/issues` | Submit a new issue report |
+| DELETE | `/api/issues/{id}` | Delete an issue report by ID |
 
 Project folder: `day13-neighbrly`
+
+For setup instructions and project details, see the [Day 13 README](day13-neighbrly/README.md).
 
 ## Repository Structure
 

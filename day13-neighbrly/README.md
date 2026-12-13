@@ -1,67 +1,52 @@
 # Neighbrly
 
-**Live deployment:** https://neighbrly.onrender.com/
+**Live application:** https://neighbrly.onrender.com/
 
-Neighbrly is a web application for submitting and viewing neighbourhood issue reports.
+Neighbrly is a neighbourhood issue reporting web application built to help residents submit local problems and browse community reports.
 
 ## Features
 
-- Submit issues with a title, description, category, location, and photo.
-- All form fields, including the photo, are required.
-- Supports JPG, PNG, and WEBP photos up to 3 MB.
-- View community reports and their details.
+- Submit a report with a title, description, category, location, and photo.
+- All report fields, including the photo, are required.
+- Accepts JPG, PNG, and WEBP photos up to 3 MB.
+- View community-submitted reports and their details.
 - Search reports by title, location, or category.
-- Filter reports by status.
+- Filter reports by status: Reported, In Progress, and Resolved.
 - View total, in-progress, and resolved report counts.
-- Switch between light and dark themes. Theme preference is saved in browser local storage.
+- Switch between light and dark themes, with the selected theme saved in browser local storage.
 
-New reports are saved with the status **Reported**.
+Newly submitted reports are saved with the status **Reported**.
 
 ## Tech Stack
 
-- Java 17
-- Spring Boot
-- Spring Data JPA
-- PostgreSQL
-- HTML, CSS, JavaScript
-- Maven
-- Docker
-- Render
+- Backend: Java 17, Spring Boot, Spring Data JPA
+- Database: PostgreSQL
+- Frontend: HTML, CSS, JavaScript
+- Build: Maven
+- Deployment: Docker and Render
 
 ## API Endpoints
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| GET | `/api/issues` | Retrieve all issues |
-| POST | `/api/issues` | Create an issue |
-| DELETE | `/api/issues/{id}` | Delete an issue by ID |
+| GET | `/api/issues` | Retrieve all issue reports |
+| POST | `/api/issues` | Submit a new issue report |
+| DELETE | `/api/issues/{id}` | Delete an issue report by ID |
 
 ## Run Locally
 
 Requirements: Java 17 and PostgreSQL.
 
-Create a PostgreSQL database named `neighbrly`, then run:
+1. Create a PostgreSQL database named `neighbrly`.
+2. Configure these environment variables:
+
+   - `SPRING_DATASOURCE_URL`
+   - `SPRING_DATASOURCE_USERNAME`
+   - `SPRING_DATASOURCE_PASSWORD`
+
+3. Start the application.
+
+macOS/Linux:
 
 ```bash
 ./mvnw spring-boot:run
-```
-
-On Windows:
-
-```powershell
-.\mvnw.cmd spring-boot:run
-```
-
-Database connection environment variables:
-
-- `SPRING_DATASOURCE_URL`
-- `SPRING_DATASOURCE_USERNAME`
-- `SPRING_DATASOURCE_PASSWORD`
-
-The application uses the `PORT` environment variable when provided, otherwise port `8080`.
-
-## Deployment
-
-Deployed on Render using Docker and PostgreSQL.
-
-**Live URL:** https://neighbrly.onrender.com/
